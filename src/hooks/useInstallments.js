@@ -217,6 +217,20 @@ export function useInstallments() {
     showToast("✅ اتعدل وصف المنتج");
   };
 
+  const updateName = async (id, name) => {
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      showToast("⚠️ اكتب اسم العميل");
+      return;
+    }
+    const { error } = await updateItem(id, { name: trimmedName }, { name: trimmedName });
+    if (error) {
+      showToast("⚠️ فشل تعديل الاسم");
+      return;
+    }
+    showToast("✅ اتعدل اسم العميل");
+  };
+
   const deleteInstallment = async (id) => {
     if (!window.confirm("متأكد إنك عايز تمسح العميل ده؟")) return;
     const { error } = await removeItem(id);
@@ -234,6 +248,7 @@ export function useInstallments() {
     editInstallmentsCount,
     setFirstInstallmentDate,
     updateDescription,
+    updateName,
     deleteInstallment,
   };
 }
