@@ -21,6 +21,7 @@ export default function InstallmentsPage({
   onOpenDateForm,
   onOpenEditCount,
   onOpenEditDescription,
+  onEditName,
   onDelete,
   kind, // 'light' (نص نقل) أو 'heavy' (نقل تقيل) — يحدد اتجاه زرار النقل
   onTransfer, // (customer) => Promise<boolean>
@@ -333,15 +334,26 @@ export default function InstallmentsPage({
                       </span>
                     </td>
                     <td>
-                      <button
-                        className="mini-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onDelete(c.id);
-                        }}
-                      >
-                        🗑️
-                      </button>
+                      <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                        <button
+                          className="mini-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onEditName(c.id);
+                          }}
+                        >
+                          ✏️ تعديل
+                        </button>
+                        <button
+                          className="mini-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDelete(c.id);
+                          }}
+                        >
+                          🗑️
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

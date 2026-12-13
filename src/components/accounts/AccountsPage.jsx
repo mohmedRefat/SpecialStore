@@ -12,6 +12,7 @@ export default function AccountsPage({
   onOpenAddAccount,
   onAddItem,
   onAddReceipt,
+  onEditAccount,
   onDeleteAccount,
   onDeleteItem,
   onDeleteReceipt,
@@ -329,12 +330,20 @@ export default function AccountsPage({
                       </span>
                     </td>
                     <td>
-                      <button
-                        className="mini-btn"
-                        onClick={(e) => { e.stopPropagation(); onDeleteAccount(a.id); }}
-                      >
-                        🗑️
-                      </button>
+                      <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                        <button
+                          className="mini-btn"
+                          onClick={(e) => { e.stopPropagation(); onEditAccount(a.id); }}
+                        >
+                          ✏️ تعديل
+                        </button>
+                        <button
+                          className="mini-btn"
+                          onClick={(e) => { e.stopPropagation(); onDeleteAccount(a.id); }}
+                        >
+                          🗑️
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

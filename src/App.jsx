@@ -36,6 +36,7 @@ import HeavyInstallmentForm from "./components/heavyInstallments/HeavyInstallmen
 import HeavyInstallmentDateForm from "./components/heavyInstallments/HeavyInstallmentDateForm.jsx";
 import PaymentAmountForm from "./components/installments/PaymentAmountForm.jsx";
 import EditInstallmentDescriptionForm from "./components/installments/EditInstallmentDescriptionForm.jsx";
+import EditNameForm from "./components/layout/EditNameForm.jsx";
 import { useTires } from "./hooks/useTires.js";
 import { useBatteries } from "./hooks/useBatteries.js";
 import { useInstallments } from "./hooks/useInstallments.js";
@@ -216,6 +217,9 @@ export default function App() {
                 onOpenAddAccount={() => setModal({ type: "accountForm" })}
                 onAddItem={accountsApi.addAccountItem}
                 onAddReceipt={receiptsApi.addReceipt}
+                onEditAccount={(id) =>
+                  setModal({ type: "editAccountNameForm", payload: id })
+                }
                 onDeleteAccount={accountsApi.deleteAccount}
                 onDeleteItem={accountsApi.deleteAccountItem}
                 onDeleteReceipt={receiptsApi.deleteReceipt}
@@ -257,6 +261,9 @@ export default function App() {
                 onOpenEditDescription={(id) =>
                   setModal({ type: "editDescriptionForm", payload: { id, kind: "installments" } })
                 }
+                onEditName={(id) =>
+                  setModal({ type: "editInstallmentNameForm", payload: { id, kind: "installments" } })
+                }
                 onOpenAdd={() => setModal({ type: "installmentForm" })}
                 onDelete={installmentsApi.deleteInstallment}
                 kind="light"
@@ -278,6 +285,9 @@ export default function App() {
                 }
                 onOpenEditDescription={(id) =>
                   setModal({ type: "editDescriptionForm", payload: { id, kind: "heavy" } })
+                }
+                onEditName={(id) =>
+                  setModal({ type: "editInstallmentNameForm", payload: { id, kind: "heavy" } })
                 }
                 onOpenAdd={() => setModal({ type: "heavyInstallmentForm" })}
                 onDelete={heavyInstallmentsApi.deleteHeavyInstallment}
@@ -359,6 +369,14 @@ export default function App() {
         {modal?.type === "accountForm" && (
           <AccountForm onSave={accountsApi.addAccount} onClose={closeModal} />
         )}
+        {modal?.type === "editAccountNameForm" && (
+          <EditNameForm
+            item={accountsApi.accounts.find((account) => account.id === modal.payload)}
+            label="اسم العميل"
+            onSave={(name) => accountsApi.updateAccountName(modal.payload, name)}
+            onClose={closeModal}
+          />
+        )}
         {modal?.type === "retailerForm" && (
           <AccountForm onSave={retailersApi.addAccount} onClose={closeModal} />
         )}
@@ -429,6 +447,21 @@ export default function App() {
             onSave={(description) => {
               const api = modal.payload.kind === "heavy" ? heavyInstallmentsApi : installmentsApi;
               api.updateDescription(modal.payload.id, description);
+            }}
+            onClose={closeModal}
+          />
+        )}
+        {modal?.type === "editInstallmentNameForm" && (
+          <EditNameForm
+            item={
+              modal.payload.kind === "heavy"
+                ? heavyInstallmentsApi.heavyInstallments.find((c) => c.id === modal.payload.id)
+                : installmentsApi.installments.find((c) => c.id === modal.payload.id)
+            }
+            label="اسم العميل"
+            onSave={(name) => {
+              const api = modal.payload.kind === "heavy" ? heavyInstallmentsApi : installmentsApi;
+              api.updateName(modal.payload.id, name);
             }}
             onClose={closeModal}
           />

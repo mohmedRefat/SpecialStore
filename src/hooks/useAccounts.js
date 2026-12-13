@@ -36,6 +36,7 @@ export function useAccounts() {
     items: accounts,
     loading: accountsLoading,
     insertItem: insertAccount,
+    updateItem: updateAccount,
     removeItem: removeAccount,
   } = useSupabaseTable('customer_accounts', []);
 
@@ -53,6 +54,20 @@ export function useAccounts() {
     }
     const { error } = await insertAccount({ id: 'acc' + Date.now(), name: name.trim() });
     if (error) showToast('⚠️ فشل الحفظ');
+  };
+
+  const updateAccountName = async (id, name) => {
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      showToast('⚠️ اكتب اسم العميل');
+      return;
+    }
+    const { error } = await updateAccount(id, { name: trimmedName });
+    if (error) {
+      showToast('⚠️ فشل تعديل الاسم');
+      return;
+    }
+    showToast('✅ اتعدل اسم العميل');
   };
 
   const deleteAccount = async (id) => {
@@ -94,6 +109,7 @@ export function useAccounts() {
     accounts,
     loading: accountsLoading || itemsLoading,
     addAccount,
+    updateAccountName,
     deleteAccount,
     itemsFor,
     addAccountItem,
